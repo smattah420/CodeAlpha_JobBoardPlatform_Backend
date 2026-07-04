@@ -1,0 +1,40 @@
+{% extends "admin/index.html" %}
+{% load i18n static %}
+
+{% block content_title %}
+    {{ block.super }}
+    <div style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; padding: 25px; border-radius: 12px; margin-bottom: 25px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+        <h2 style="margin: 0 0 15px 0; color: #ffffff; font-size: 1.6rem; font-weight: 600; border-bottom: 1px solid rgba(255, 255, 255, 0.2); padding-bottom: 10px;">
+            📊 System Recruitment Metrics
+        </h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+            <div style="background: rgba(255, 255, 255, 0.12); padding: 20px; border-radius: 8px; backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.3s ease;">
+                <div style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.9;">Total Registered Users</div>
+                <div style="font-size: 2.2rem; font-weight: 700; margin-top: 8px;">{{ total_users }}</div>
+                <div style="font-size: 0.8rem; opacity: 0.8; margin-top: 5px;">Employers: {{ total_employers }} | Candidates: {{ total_candidates }}</div>
+            </div>
+            
+            <div style="background: rgba(255, 255, 255, 0.12); padding: 20px; border-radius: 8px; backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.3s ease;">
+                <div style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.9;">Job Listings</div>
+                <div style="font-size: 2.2rem; font-weight: 700; margin-top: 8px;">{{ active_jobs }} <span style="font-size: 1rem; font-weight: 400; opacity: 0.8;">Active</span></div>
+                <div style="font-size: 0.8rem; opacity: 0.8; margin-top: 5px;">Total Posted: {{ total_jobs }}</div>
+            </div>
+
+            <div style="background: rgba(255, 255, 255, 0.12); padding: 20px; border-radius: 8px; backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.3s ease;">
+                <div style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.9;">Total Applications</div>
+                <div style="font-size: 2.2rem; font-weight: 700; margin-top: 8px;">{{ total_applications }}</div>
+                <div style="font-size: 0.8rem; opacity: 0.8; margin-top: 5px;">Success Rate: {% if total_applications %}{% widthratio app_stats.ACCEPTED total_applications 100 %}%{% else %}0%{% endif %}</div>
+            </div>
+
+            <div style="background: rgba(255, 255, 255, 0.12); padding: 20px; border-radius: 8px; backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.3s ease;">
+                <div style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.9;">Application Pipeline</div>
+                <div style="font-size: 0.95rem; margin-top: 8px; display: flex; flex-direction: column; gap: 4px;">
+                    <div>🕒 Pending: <span style="font-weight: bold;">{{ app_stats.PENDING|default:0 }}</span></div>
+                    <div>👀 Reviewed: <span style="font-weight: bold;">{{ app_stats.REVIEWED|default:0 }}</span></div>
+                    <div>✅ Accepted: <span style="font-weight: bold;">{{ app_stats.ACCEPTED|default:0 }}</span></div>
+                    <div>❌ Rejected: <span style="font-weight: bold;">{{ app_stats.REJECTED|default:0 }}</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
